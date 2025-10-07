@@ -1,0 +1,48 @@
+<!-- Loading Indicator -->
+<div *ngIf="loading" class="loading">
+  Loading claims...
+</div>
+
+<!-- Claims Table -->
+<table *ngIf="!loading && claims.length > 0" class="claims-table">
+  <thead>
+    <tr>
+      <th>Claim #</th>
+      <th>Claimant Name</th>
+      <th>Status</th>
+      <th>Policy #</th>
+      <th>Incident Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let claim of claims">
+      <td>{{ claim.claimNumber }}</td>
+      <td>{{ claim.claimantName }}</td>
+      <td>{{ claim.status }}</td>
+      <td>{{ claim.policyNumber }}</td>
+      <td>{{ claim.incidentDate | date:'shortDate' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- No Records Message -->
+<div *ngIf="!loading && claims.length === 0">
+  No claims found.
+</div>
+
+<!-- Pagination -->
+<div class="pagination" *ngIf="totalRecords > pageSize">
+  <button 
+    [disabled]="currentPage === 1" 
+    (click)="onPageChange(currentPage - 1)">
+    Previous
+  </button>
+
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+
+  <button 
+    [disabled]="currentPage >= totalPages" 
+    (click)="onPageChange(currentPage + 1)">
+    Next
+  </button>
+</div>

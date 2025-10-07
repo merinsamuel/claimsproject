@@ -1,0 +1,159 @@
+<div class="app" role="main" aria-label="Claims Search">
+  <!-- Top Quick Search -->
+  <div class="mini-search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:0.7">
+      <path d="M21 21l-4.35-4.35" stroke="#6c7a84" stroke-width="2" stroke-linecap="round" />
+      <circle cx="11" cy="11" r="6" stroke="#6c7a84" stroke-width="2" fill="white" />
+    </svg>
+    <input aria-label="Top quick search" placeholder="Search" />
+  </div>
+
+  <!-- Search Panel -->
+  <form class="search-panel search-grid" [formGroup]="searchForm" (ngSubmit)="doSearch()">
+    
+    <!-- Updated Claimant Name -->
+    <div class="field g-claimant-name">
+      <label>Claimant Name</label>
+      <div class="claimant-inputs">
+        <input type="text" placeholder="First" formControlName="firstName" />
+        <input type="text" placeholder="Last" formControlName="lastName" />
+      </div>
+    </div>
+
+    <div class="field g-claim-no">
+      <label>Claim Number</label>
+      <input type="text" formControlName="claimNumber" />
+    </div>
+
+    <div class="field g-from-date">
+      <label>From Incident Date</label>
+      <input type="date" formControlName="fromDate" />
+    </div>
+
+    <div class="field g-to-date">
+      <label>To Incident Date</label>
+      <input type="date" formControlName="toDate" />
+    </div>
+
+    <div class="field g-ssn">
+      <label>SSN</label>
+      <input type="text" placeholder="XXX-XX-XXXX" formControlName="ssn" />
+    </div>
+
+    <div class="field g-status">
+      <label>Status</label>
+      <select formControlName="status">
+        <option value="">-- Select --</option>
+        <option>Open</option>
+        <option>Re-Open</option>
+        <option>Closed</option>
+      </select>
+    </div>
+
+    <!-- keep all other fields for future -->
+    <div class="field g-empnum"><label>Employee Number</label><input type="text" /></div>
+    <div class="field g-affclaim"><label>Affiliate Claim Number</label><input type="text" /></div>
+    <div class="field g-examiner"><label>Examiner</label><input type="text" /></div>
+    <div class="field g-employer"><label>Employer</label><input type="text" /></div>
+    <div class="field g-program"><label>Program</label><input type="text" /></div>
+    <div class="field g-type"><label>Claimant Type</label><input type="text" /></div>
+    <div class="field g-org1"><label>Organization 1</label><input type="text" /></div>
+    <div class="field g-org2"><label>Organization 2</label><input type="text" /></div>
+    <div class="field g-juris"><label>Jurisdiction Claim Number</label><input type="text" /></div>
+    <div class="field g-broker"><label>Broker Name</label><input type="text" /></div>
+    <div class="field g-email"><label>Email Id</label><input type="email" /></div>
+    <div class="field g-phone"><label>Phone Number</label><input type="text" /></div>
+    <div class="field g-dob"><label>DOB</label><input type="date" /></div>
+    <div class="field g-adjust">
+      <label>Adjusting Office</label>
+      <select formControlName="adjustingOffice">
+        <option>Select</option>
+      </select>
+    </div>
+  </form>
+
+  <!-- Toolbar + Results -->
+  <div class="toolbar">
+    <button class="btn" type="submit" (click)="doSearch()">Search</button>
+    <button class="btn" type="button" (click)="doReset()">Reset</button>
+    <button class="btn" disabled>Download</button>
+    <div class="spacer"></div>
+    <div class="results-info" style="font-size: 12px; opacity: 0.95;">
+      Showing {{ getResultsCount() }} of {{ claims.length }} entries
+    </div>
+  </div>
+
+  <!-- Results Table -->
+  <!-- Results Table -->
+<div class="results-wrap">
+  <table class="results">
+    <thead>
+      <tr>
+        <th>SELECT</th>
+        <th>CLAIM #</th>
+        <th>CLAIM ID</th>
+        <th>ADJ OFFICE</th>
+        <th>CLAIMANT</th>
+        <th>SSN</th>
+        <th>STATUS</th>
+        <th>INCIDENT DATE</th>
+        <th>TYPE</th>
+        <th>BROKER NAME</th>
+        <th>INSURED</th>
+        <th>INSURER</th>
+        <th>SUPERVISOR</th>
+        <th>ACCEPTED</th>
+        <th>DENIED</th>
+        <th>CLOSED</th>
+        <th>EMPLOYEE #</th>
+        <th>JURISDICTION</th>
+        <th>JURISDICTION CLAIM NUMBER</th>
+        <th>BODY PART</th>
+        <th>ORG 1</th>
+        <th>ORG 2</th>
+        <th>ADD DATE</th>
+        <th>EXAMINER</th>
+        <th>STATE</th>
+      </tr>
+    </thead>
+
+    <tbody>
+  <tr *ngFor="let claim of displayedClaims">
+  <td><input type="checkbox" /></td>
+  <td>{{ claim.claimNumber || '-' }}</td>
+  <td>{{ claim.claimId || '-' }}</td>
+  <td>{{ claim.officeName || '-' }}</td>
+  <td>{{ claim.claimantName || '-' }}</td> <!-- Updated line -->
+  <td>{{ claim.ssn || '-' }}</td>
+  <td>{{ claim.status || '-' }}</td>
+  <td>{{ claim.incidentDate ? (claim.incidentDate | date:'MM/dd/yy') : '-' }}</td>
+  <td>{{ claim.type || '-' }}</td>
+  <td>{{ claim.brokerName || '-' }}</td>
+  <td>{{ claim.masterPolicy || '-' }}</td>
+  <td>{{ claim.underwriterName || '-' }}</td>
+  <td>{{ claim.employerName || '-' }}</td>
+  <td>{{ claim.accepted || '-' }}</td>
+  <td>{{ claim.denied || '-' }}</td>
+  <td>{{ claim.closed || '-' }}</td>
+  <td>{{ claim.employeeNumber || '-' }}</td>
+  <td>{{ claim.jurisdiction || '-' }}</td>
+  <td>{{ claim.jurisdictionClaimNumber || '-' }}</td>
+  <td>{{ claim.bodyPart || claim.injuries || '-' }}</td>
+  <td>{{ claim.org1 || '-' }}</td>
+  <td>{{ claim.org2 || '-' }}</td>
+  <td>{{ claim.addDate ? (claim.addDate | date:'MM/dd/yy') : '-' }}</td>
+  <td>{{ claim.examinerName || '-' }}</td>
+  <td>{{ claim.lossState || '-' }}</td>
+</tr>
+
+
+  <tr *ngIf="displayedClaims.length === 0">
+    <td colspan="25">
+      No records to display — try a different filter or click <strong>Search</strong>.
+    </td>
+  </tr>
+</tbody>
+
+
+  </table>
+</div>

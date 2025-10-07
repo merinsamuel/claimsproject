@@ -1,0 +1,7 @@
+claim-search-ui/node_modules/
+claims/target/
+.metadata/
+.idea/
+.vscode/
+*.log
+
